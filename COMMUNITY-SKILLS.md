@@ -256,7 +256,7 @@ These come from Anthropic's official plugin directory (`claude-plugins-official`
 ## Finding skills
 
 ### `pick-my-skills`
-**What it does:** Start any project with `/pick-my-skills` and a one-line description. Claude reads this guide, shortlists the 3–6 skills that fit, tells you what each one needs installed, flags overlaps and licence issues, and then waits for your OK before building. It looks for a local clone in `C:\Users\<you>\claudeskills` first, then falls back to GitHub.
+**What it does:** Start any project with `/pick-my-skills` and a one-line description. Claude reads this guide, shortlists the 3–6 skills that fit, tells you what each one needs installed, flags overlaps and licence issues, and then waits for your OK before building. It looks for a local clone in `C:\Users\<you>\Downloads\claudeskills` or `C:\Users\<you>\claudeskills` first, then falls back to GitHub.
 **Try asking:** *"/pick-my-skills a 60-second promo video for the robotics club expo"*
 **Licence:** written for this repo.
 

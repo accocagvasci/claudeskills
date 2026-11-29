@@ -16,7 +16,7 @@ If the user gave a one-line description with the command, use it. If not, ask on
 Look for a local copy first, in this order:
 
 1. The folder the user named.
-2. `%USERPROFILE%\claudeskills` on Windows (`~/claudeskills` on macOS/Linux).
+2. `%USERPROFILE%\Downloads\claudeskills` (the user's main clone on their Windows PC), then `%USERPROFILE%\claudeskills` (`~/claudeskills` on macOS/Linux).
 3. `~/Documents/claudeskills`, `~/Desktop/claudeskills`, `~/OneDrive/Documents/claudeskills`.
 4. Skills already installed in this session (this folder's sibling skills, `~/.claude/skills/`, or a plugin marketplace).
 
