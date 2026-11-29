@@ -1,6 +1,6 @@
 # Community skills: design, 3D, games and simulation
 
-These skills were copied from other people's open-source GitHub repos into this one. They cover **web and UI design**, the jobs Fusion 360-style CAD software does (designing parts to 3D print), building 3D games, simulating robots, reverse engineering compiled software, animation and motion video, and 3D with Blender. Each one is described below in plain English, with an example of what you could ask for and how it could be used in class.
+These skills were copied from other people's open-source GitHub repos into this one. They cover **web and UI design**, **video editing**, **technical illustration**, **design review**, **building Claude tools**, **M5Stack robotics hardware**, the jobs Fusion 360-style CAD software does (designing parts to 3D print), building 3D games, simulating robots, reverse engineering compiled software, animation and motion video, and 3D with Blender. Each one is described below in plain English, with an example of what you could ask for and how it could be used in class.
 
 > **Before you use them:** community skills are written by individuals (or companies), not Anthropic. Read the `SKILL.md` and any scripts in a folder before using it on school machines. Most need Python, Node, or other free tools installed. They work best in **Claude Code**. In the Claude app you can upload a skill's folder as a custom skill.
 >
@@ -183,6 +183,76 @@ Added November 2026. These build animations and motion-graphics videos by writin
 
 ---
 
+## Video editing and video from code (added 29 November 2026)
+
+These sit alongside the animation skills above. `video-use` edits **real footage** you already have. The HyperFrames and Lemo-Opuscar skills **build** new videos from code. Most need **FFmpeg** and Node or Python installed.
+
+### `video-use`
+**What it does:** Edits a video by chatting about it. It transcribes, cuts out the ums and dead air, colour grades, adds animated overlays and burns in subtitles. It asks you questions and confirms the plan before it renders. It works for talking heads, tutorials, montages and interviews.
+**Try asking:** *"Cut this 12-minute lesson recording down to the best 3 minutes and add subtitles."*
+**In class:** tidying up demo recordings, and student media projects. **Needs:** Python, FFmpeg, and a transcription key or a local model (see `install.md` in the folder). **Licence:** MIT (browser-use).
+
+### `manim-video`
+**What it does:** Makes 3Blue1Brown-style maths and technical explainer animations with Manim: algorithm walkthroughs, equation steps, state machines, data stories. `video-use` calls it for diagram scenes, and you can also use it on its own.
+**Try asking:** *"Animate how bubble sort works on 8 bars, with a narration script."*
+**In class:** Digital Technologies algorithm explainers. **Needs:** Manim Community Edition (free). **Licence:** MIT (browser-use).
+
+### HyperFrames skills (9 skills that work together)
+`hyperframes` (start here), `hyperframes-cli`, `hyperframes-registry`, `media-use`, `remotion-to-hyperframes`, `reverse-any-video`, `hyperframes-slideshow`, `style-sampling`, `hyperframes-figma`.
+**What they do:** They make videos as HTML pages and then render them to MP4, including launch films, explainers, title cards, captions and vertical clips. The registry gives you about 450 ready-made blocks (transitions, kinetic type, charts, 3D). `reverse-any-video` rebuilds an existing video as an editable project, and `remotion-to-hyperframes` converts Remotion code.
+**Try asking:** *"Make a 30-second vertical promo for the robotics club expo with kinetic titles and captions."*
+**Needs:** Node. The CLI runs through `npx hyperframes`. `media-use` can use paid HeyGen features (avatars, voices), but it also has free local options. **Licence:** Apache 2.0 (HeyGen). Two folders were renamed so their names are clearer in a big collection: `slideshow` became `hyperframes-slideshow` and `figma` became `hyperframes-figma`.
+
+### `lemo-opuscar`
+**What it does:** A small launcher skill. It downloads the Lemo-Opuscar library of **99 film styles** (oil painting, watercolour, ukiyo-e, satellite briefing, exploded teardown and more) and then directs a short code-made film in the style you choose.
+**Try asking:** *"Make a 40-second exploded-teardown film of how a servo motor works."*
+**Note:** some text in the library is in Chinese, and a few styles (marked ✦) need an image generator you supply. **Licence:** the guides and style docs are **CC BY-NC 4.0, which means non-commercial use only**. That's fine for school, but don't use them for the clothing business without checking. Copyright SecondFirst Pty Ltd (LemoLab).
+
+---
+
+## Technical illustration and 3D scans (added 29 November 2026)
+
+### `anatomy`
+**What it does:** Draws a machine part by part, like a professional service manual. You get detailed, interactive isometric SVG cutaways (a dial gauge, an arcade cabinet, a rocket engine) that can explode into their assemblies, animate, and print as A4 drawings. A geometry audit checks that no part passes through another.
+**Try asking:** *"Draw an exploded isometric cutaway of a servo motor showing the gears, potentiometer and control board."*
+**In class:** labelled diagrams for robotics and engineering, and "how it works" posters. **Note:** the built example pages and PDFs weren't copied, to keep the repo small. Run `node examples/<name>/build.mjs` to rebuild any of them. **Needs:** Node. **Licence:** MIT (wheresryan22).
+
+### `scan-to-threejs`
+**What it does:** Takes a room you scanned with an iPhone (using the 3D Model Anything app or RoomPlan JSON, or any GLB/glTF scan) and rebuilds it as an editable Three.js scene. You can then refine it from photos.
+**Try asking:** *"Turn this scan of my classroom into a Three.js scene I can walk around in the browser."*
+**In class:** a digital twin of the lab for robot-mission or game levels. Pairs with the Three.js game skills. **Licence:** MIT (Wes Bos).
+
+---
+
+## Design review (added 29 November 2026)
+
+`design-critique`, `accessibility-review`, `ux-copy` and `design-handoff`, taken from Anthropic's design plugin.
+**What they do:** In turn, they give structured feedback on a design, run a WCAG accessibility audit, write and improve interface text, and produce developer handoff specs. They work well together with `impeccable` and `hallmark`.
+**Try asking:** *"Run an accessibility review on the robot lab simulator's mission page."*
+**Licence:** Apache 2.0 (Anthropic, knowledge-work-plugins). That plugin's own `design-system` skill wasn't copied because this repo already has a different skill with the same name.
+
+---
+
+## Building your own Claude tools (added 29 November 2026)
+
+These come from Anthropic's official plugin directory (`claude-plugins-official`). All are Apache 2.0.
+
+- **`playground`**: builds a single-file interactive HTML "playground" with sliders and controls and a live preview, for exploring a design, a concept map or data. It's great for quick game-feel or colour experiments.
+- **`build-mcp-server`, `build-mcp-app`, `build-mcpb`**: build an MCP server (connecting Claude to any app or API), add interactive widgets that show in the chat, and package a local server as a one-click `.mcpb` bundle. These go further than the older `mcp-builder`.
+- **Plugin development (7 skills):** `plugin-structure`, `skill-development`, `command-development`, `agent-development`, `hook-development`, `mcp-integration`, `plugin-settings`. Use these when building or extending plugins such as the teacher-assistant plugin.
+- **`claude-md-improver`**: audits and improves the `CLAUDE.md` files in your projects.
+- **`claude-automation-recommender`**: looks at a codebase and suggests hooks, subagents, skills and MCP servers worth adding.
+
+---
+
+## Robotics hardware (added 29 November 2026)
+
+### `m5-onboard` and `cardputer-buddy`
+**What they do:** `m5-onboard` sets up a freshly plugged-in **M5Stack ESP32** device (Cardputer, Core, CoreS3, Stick) from start to finish. It detects the device on USB, flashes UIFlow 2.0 and installs a MicroPython app bundle (Claude Buddy, Snake, Hello). `cardputer-buddy` then lets you add or change apps without flashing again.
+**In class:** cheap handheld microcontrollers for Year 9 robotics and coding. **Needs:** the scripts live in a separate repo. Clone https://github.com/moremas/build-with-claude first and run the skill from its `onboard/` folder. **Licence:** Apache 2.0 (Anthropic, cwc-makers plugin).
+
+---
+
 ## Finding skills
 
 ### `find-skills`
@@ -222,8 +292,15 @@ npx skills add https://github.com/vercel-labs/skills --skill find-skills
 | huashu-art-motion | https://github.com/alchaincyf/huashu-art-motion | MIT |
 | blender-* (28) | https://github.com/EL4CTEO/blender-skills | MIT |
 | find-skills | https://github.com/vercel-labs/skills | MIT |
+| playground, build-mcp-server, build-mcp-app, build-mcpb, plugin-structure, skill-development, command-development, agent-development, hook-development, mcp-integration, plugin-settings, claude-md-improver, claude-automation-recommender, m5-onboard, cardputer-buddy | https://github.com/anthropics/claude-plugins-official | Apache 2.0 |
+| design-critique, accessibility-review, ux-copy, design-handoff | https://github.com/anthropics/knowledge-work-plugins | Apache 2.0 |
+| video-use, manim-video | https://github.com/browser-use/video-use | MIT |
+| hyperframes, hyperframes-cli, hyperframes-registry, media-use, remotion-to-hyperframes, reverse-any-video, hyperframes-slideshow, hyperframes-figma, style-sampling | https://github.com/heygen-com/hyperframes | Apache 2.0 |
+| lemo-opuscar | https://github.com/lemomo-ai/lemo-opuscar | CC BY-NC 4.0 (docs) |
+| anatomy | https://github.com/wheresryan22/anatomy | MIT |
+| scan-to-threejs | https://github.com/wesbos/3d-model-anything | MIT |
 
-Copied in November 2026. To get the latest versions, check the source repos.
+Copied in November 2026 (the second batch on 29 November). To get the latest versions, check the source repos.
 
 **Also worth a look (not copied because it's very large):** https://github.com/gamedev-skills/awesome-gamedev-agent-skills has 66 game skills for Godot, Unity, Unreal, Roblox, pygame, Phaser and more, with a router that picks the right one (Apache 2.0).
 
@@ -238,3 +315,47 @@ From the design lists, these were left out:
 - **A whole AGPL-licensed application, better kept standalone:** **OpenMontage** (https://github.com/OpenMontageInc/OpenMontage) — a genuine, impressive open-source agentic video-production system with ~92 skills. Not vendored in because it's licensed **GNU AGPL-3.0** (strong copyleft, unlike the MIT/Apache skills here — mixing it in pulls those obligations into the repo), it's a full application rather than a drop-in skill set, and many of its skills are paid-API wrappers or face-swap / AI-avatar (deepfake-capable) tools. Clone it as its own project instead: `git clone https://github.com/OpenMontageInc/OpenMontage`.
 - **A good standalone app, not a skill:** **AssetFurnace / image-to-3dlab** (https://github.com/Bingeljell/image-to-3dlab) — turns one sentence or image into a rigged, animated 3D game character, running locally on an Apple Silicon Mac or an NVIDIA/AMD PC (or ~20¢/character in the cloud). Not added because it has no `SKILL.md` — it's a full pipeline with a web studio, not a drop-in skill. Licence is **Apache-2.0** (permissive, friendly — keep the NOTICE and credit if you fork), model weights download on demand with each one's licence shown. Needs real hardware (16 GB+ RAM, a decent GPU). Pairs well with the `blender-*` skills. Clone upstream (not a fork): `git clone https://github.com/Bingeljell/image-to-3dlab`.
 - **Offensive-security / exploitation toolkits — not added on safety grounds:** **reverse-skill** (https://github.com/zhaoxuya520/reverse-skill) and **PentAGI** (https://github.com/vxcontrol/pentagi) — credential dumping, privilege escalation, container escape, NTLM relay, automated penetration testing. These are built to attack systems, not to understand or defend them, so they're left out whatever the repo is for. (From `rea`, only the general `reverse-engineer-anything` skill was added — see above; its `rea-*` product-maintenance skills were skipped as not generally useful.)
+
+### Reviewed 29 November 2026: great tools, but not skills (install them directly)
+
+None of these has a `SKILL.md`. Each is a full application, add-on or library, so you install it on its own. Your Claude skills already drive many of them (the `blender-*`, `threejs-*` and video skills).
+
+**Claude ↔ Blender**
+- **Blender MCP** (https://github.com/ahujasid/blender-mcp; the `mcp-for-blender` link redirects here). Lets Claude build scenes and run Python inside Blender. **MIT.** Claude now also has an official Blender connector, so try that first.
+- **Blender** (https://github.com/blender/blender). Download it from blender.org instead of cloning the source, which is huge. **GPL.**
+
+**Image or text → 3D model** (all need a strong NVIDIA GPU, so your RTX 5070 Ti 16 GB desktop is the place to run them)
+- **TRELLIS** (https://github.com/microsoft/TRELLIS). Microsoft's image-to-3D tool, which makes textured assets. **MIT.** There is also a newer **TRELLIS.2** (https://github.com/microsoft/TRELLIS.2).
+- **TripoSR** (https://github.com/VAST-AI-Research/TripoSR). A fast single-image-to-3D tool that is the lightest to run. **MIT.**
+- **Hunyuan3D-2** (https://github.com/Tencent/Hunyuan3D-2). Gives very detailed shapes and textures. It uses the **Tencent community licence**: it's allowed in Australia, but the licence **doesn't apply in the EU, UK or South Korea**, and services with more than 1M monthly users need a separate licence. A newer **Hunyuan3D-2.1** is at https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1.
+
+**Rigging and motion capture** (Blender add-ons)
+- **GameRig** (https://github.com/Arminando/GameRig). Game-ready Rigify rigs. **GPL.**
+- **BlenRig** (https://github.com/jpbouza/BlenRig). Advanced character rigging and skinning. **GPL.**
+- **FreeMoCap** (https://github.com/freemocap/freemocap). Free motion capture using ordinary webcams. **AGPL**, so keep it as a standalone app. It's good for a robotics or PE crossover lesson.
+- **Rokoko Studio Live** (https://github.com/Rokoko/rokoko-studio-live-blender). Streams and retargets mocap into Blender. **LGPL.** It works best with Rokoko's own (paid) suits and app.
+
+**Effects, physics, export and engines**
+- **Effekseer** (https://github.com/effekseer/Effekseer). A particle-effects editor for flames, sparks and smoke, with Godot and Unity plugins. **MIT.**
+- **Taichi** (https://github.com/taichi-dev/taichi). A Python library for fast physics and particle simulation, and a nice option for senior Python classes. **Apache 2.0.**
+- **glTF-Blender-IO** (https://github.com/KhronosGroup/glTF-Blender-IO). This exporter is already built into Blender, so you don't need to install it separately. **Apache 2.0.**
+- **Godot** (https://github.com/godotengine/godot). A free game engine; get it from godotengine.org. **MIT.** For Godot *skills*, see the awesome-gamedev-agent-skills note above.
+- **three.js** (https://github.com/mrdoob/three.js). The 3D library that the `threejs-*` and `scan-to-threejs` skills use. **MIT.**
+- **ComfyUI** (https://github.com/Comfy-Org/ComfyUI). A node-based image and video generation app (backgrounds, textures, frames) that runs locally on your GPU. **GPL.** It's a full app, so install it on its own.
+- **3D Model Anything** (https://github.com/wesbos/3d-model-anything). The iPhone scanning app itself. Only its skill was copied (`scan-to-threejs`).
+
+**Video tools**
+- **v2** (https://github.com/agentnativeinc/v2, hosted at v2.video). A CLI that saves every version of a video project made with Claude Code, lets you compare versions and leave timed comments in the browser, and shares private links. **MIT.** It isn't a skill: `v2 init` teaches the agent how to use it. It needs git and FFmpeg.
+- **vork** (https://github.com/voyager-so/vork). A 3D, VFX and motion renderer that agents drive. It does ship a skill, but it's **source-available under a preview licence, not open source**. You may share only unmodified copies, and the skill does nothing without the vork app installed. Install it from its repo if you want it.
+- **Remotion** (https://github.com/remotion-dev/remotion). Suggested again. The `.agents/skills` in the main repo are for Remotion's own maintainers (fixing bugs, adding CLI options), not for making videos, and Remotion has its own licence (free only for individuals and teams of up to 3). See the `remotion-dev/skills` note above. The `remotion-to-hyperframes` skill can convert Remotion projects.
+- **DESIGN.md** (https://github.com/google-labs-code/design.md). A **file format**: a `DESIGN.md` in your project tells agents your colours, type and style. Its repo skills (tdd, ink and so on) are for developing the tool itself. Just add a `DESIGN.md` to projects, such as the robot lab site or the clothing site. **Apache 2.0.**
+- Rough.js, tldraw and Tweakpane were suggested again. They're still libraries or apps, not skills (see above).
+
+**Anthropic repos: install or clone rather than copy**
+- **claude-code-playground** (https://github.com/anthropics/claude-code-playground). Real Claude Code setups (`CLAUDE.md` examples, hooks, and "mods" such as blast-radius and replay-theater). There are no skills to copy, so browse it and borrow setups.
+- **skills** (https://github.com/anthropics/skills). This repo is already a copy of it, and nothing new upstream was missing.
+- **claude-plugins-official** (https://github.com/anthropics/claude-plugins-official). The useful skills were copied (see above). The **Telegram, Discord and iMessage** plugins need their bundled servers, so install them as plugins: `/plugin marketplace add anthropics/claude-plugins-official`. The manufacturing, security, math-olympiad and champion-kit skills were left out as off-topic.
+- **knowledge-work-plugins** (https://github.com/anthropics/knowledge-work-plugins). 250+ skills for sales, marketing, finance, legal and similar roles. Only the design-review skills were copied. Install others from claude.com/plugins as needed.
+- **launch-your-agent** (https://github.com/anthropics/launch-your-agent). Interviews you, builds a Claude Managed Agent and can run it on a schedule. It's designed to run inside its own repo, so clone it and start `claude` there. **Apache 2.0.**
+- **claude-quickstarts** (https://github.com/anthropics/claude-quickstarts). Example apps (a support bot, financial analysis, computer use) to copy and adapt. **MIT.**
+- **prompt-eng-interactive-tutorial** (https://github.com/anthropics/prompt-eng-interactive-tutorial). Anthropic's interactive prompting course, which is also good for a senior AI-literacy unit.
