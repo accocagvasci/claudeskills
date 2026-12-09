@@ -220,6 +220,15 @@ Added November 2026. These build animations and motion-graphics videos by writin
 
 ---
 
+### `sculta` (added 9 December 2026)
+**What it does:** A tiny (about 1.7 MB) 3D modelling engine that Claude drives with a short script language. It builds solid, watertight models (boxes, cylinders, gears, threads, text, bevels, cut-outs) in milliseconds on any laptop with no GPU, then exports .glb (Three.js and games), .stl/.3mf/.step (3D printing and CAD), a 4-view .png preview and a dimensioned .svg blueprint. It runs through `npx -y sculta-3d`, or as an MCP server with `npx -y -p sculta-3d sculta-mcp`.
+**Try asking:** *"Use sculta to make a WA road-work bollard and a wheelie bin as .glb props for DriveReady WA"* or *"Make a 3D-printable phone stand with the school name on it."*
+**In class:** quick 3D-printing projects, gears and mechanisms for robotics, and engineering drawings from the .svg blueprint.
+**Note:** despite the hype, it isn't a Blender rewrite. There's no sculpting, rigging, animation or photo textures, so keep using the `blender-*` skills for characters and scenes.
+**Licence:** GPL-3.0 (wrong-nebula). Models you make aren't covered by it.
+
+---
+
 ## Video editing and video from code (added 29 November 2026)
 
 These sit alongside the animation skills above. `video-use` edits **real footage** you already have. The HyperFrames and Lemo-Opuscar skills **build** new videos from code. Most need **FFmpeg** and Node or Python installed.
@@ -344,6 +353,7 @@ npx skills add https://github.com/vercel-labs/skills --skill find-skills
 | karpathy-guidelines | https://github.com/multica-ai/andrej-karpathy-skills | MIT (stated in README) |
 | tdd, diagnosing-bugs, prototype, grilling, grill-me, handoff, teach | https://github.com/mattpocock/skills | MIT |
 | diagram-design | https://github.com/cathrynlavery/diagram-design | MIT |
+| sculta | https://github.com/wrong-nebula/sculta (npm sculta-3d 0.4.6) | GPL-3.0 |
 | game-engine-libraries | written for this repo (library guide) | — |
 
 Copied in November 2026 (the second batch on 29 November), with a third batch on 9 December 2026. To get the latest versions, check the source repos.
