@@ -136,6 +136,14 @@ Start with **`threejs-game-director`**. It plans the game and calls on the other
 
 ---
 
+### `game-engine-libraries`
+**What it does:** A shortlist of proven open-source game libraries (Jolt physics, Recast navigation, meshoptimizer, FastNoise, Effekseer, Material Maker, Terrain3D, Voxel Tools, ozz-animation, The Forge). For each one it says whether it works in a browser, Godot or C++, when a project actually needs it, and how to add it safely.
+**Try asking:** *"Our driving simulator needs hills and car-to-car crashes. Which physics library should we add, and how?"*
+**In class:** comparing real industry tools in game-design and software-engineering units.
+**Licence:** written for this collection; the libraries are MIT, zlib or Apache-2.0.
+
+---
+
 ## Animation, motion and video (from code)
 
 Added November 2026. These build animations and motion-graphics videos by writing code, rather than in a timeline editor. They overlap a fair bit — `cinetic`, `motionmaxxing`, `anidoodle` and `huashu-art-motion` can all direct a short motion film — so try one and drop the rest if you don't need them. Most render final video with **FFmpeg** (free; see the note at the bottom), and some can follow a soundtrack or narration.
