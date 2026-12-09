@@ -191,6 +191,35 @@ Added November 2026. These build animations and motion-graphics videos by writin
 
 ---
 
+## Coding habits, diagrams and planning (added 9 December 2026)
+
+### `karpathy-guidelines`
+**What it does:** Four rules for AI coding, based on what Andrej Karpathy says models commonly get wrong: think before coding, keep it simple, change only what was asked, and set a goal you can check (usually a test). It's short and works in any coding project, so DriveReady WA, the robot lab and Block Wars all benefit.
+**Try asking:** *"Use karpathy-guidelines and fix the roundabout give-way bug."* To make it permanent in one project, paste its text into that project's `CLAUDE.md`.
+**Licence:** MIT (multica-ai / forrestchang).
+
+### Matt Pocock's engineering skills: `tdd`, `diagnosing-bugs`, `prototype`, `grilling`, `grill-me`, `handoff`, `teach`
+**What they do:**
+- `tdd`: build features test-first (red, green, refactor).
+- `diagnosing-bugs`: a step-by-step loop for hard bugs and slow code.
+- `prototype`: build a quick throwaway version to test an idea before building it properly.
+- `grilling` / `grill-me`: Claude questions you hard about a plan until the gaps show.
+- `handoff`: sums up a long session into a note the next session can pick up. It's useful when a project's context fills up.
+- `teach`: Claude teaches you a new skill or concept step by step inside the current project.
+
+**Try asking:** *"/grill-me on the plan for the v0.7 hazard perception course"* or *"/handoff: the next session will build Parking Academy"*.
+**In class:** `teach` and `grilling` work well for senior students' projects. `tdd` suits Year 11–12 software units.
+**Note:** only these 7 of the 23 skills were copied. The others (code-review, to-tickets, triage and so on) need an issue tracker set up per repo with `/setup-matt-pocock-skills`. Install the full set as a plugin instead: `claude plugin install mattpocock-skills@claude-plugins-official`.
+**Licence:** MIT (Matt Pocock).
+
+### `diagram-design`
+**What it does:** Turns a plain-English description into a polished diagram (45 types, including flowcharts, timelines, org charts, ER diagrams, Venn diagrams, Gantt charts and swimlanes) as one HTML/SVG file that can use your branding. It can also import Mermaid, draw.io and Excalidraw files. Exporting to PNG/PDF needs Playwright (`pip install playwright`).
+**Try asking:** *"Make a flowchart of the robotics club competition entry process in school colours."*
+**In class:** clear diagrams for worksheets, slides and the teacher intranet, plus the flowcharts and algorithms students learn in Digital Technologies.
+**Licence:** MIT (Cathryn Lavery).
+
+---
+
 ## Video editing and video from code (added 29 November 2026)
 
 These sit alongside the animation skills above. `video-use` edits **real footage** you already have. The HyperFrames and Lemo-Opuscar skills **build** new videos from code. Most need **FFmpeg** and Node or Python installed.
@@ -312,8 +341,12 @@ npx skills add https://github.com/vercel-labs/skills --skill find-skills
 | lemo-opuscar | https://github.com/lemomo-ai/lemo-opuscar | CC BY-NC 4.0 (docs) |
 | anatomy | https://github.com/wheresryan22/anatomy | MIT |
 | scan-to-threejs | https://github.com/wesbos/3d-model-anything | MIT |
+| karpathy-guidelines | https://github.com/multica-ai/andrej-karpathy-skills | MIT (stated in README) |
+| tdd, diagnosing-bugs, prototype, grilling, grill-me, handoff, teach | https://github.com/mattpocock/skills | MIT |
+| diagram-design | https://github.com/cathrynlavery/diagram-design | MIT |
+| game-engine-libraries | written for this repo (library guide) | — |
 
-Copied in November 2026 (the second batch on 29 November). To get the latest versions, check the source repos.
+Copied in November 2026 (the second batch on 29 November), with a third batch on 9 December 2026. To get the latest versions, check the source repos.
 
 **Also worth a look (not copied because it's very large):** https://github.com/gamedev-skills/awesome-gamedev-agent-skills has 66 game skills for Godot, Unity, Unreal, Roblox, pygame, Phaser and more, with a router that picks the right one (Apache 2.0).
 
@@ -372,3 +405,14 @@ None of these has a `SKILL.md`. Each is a full application, add-on or library, s
 - **launch-your-agent** (https://github.com/anthropics/launch-your-agent). Interviews you, builds a Claude Managed Agent and can run it on a schedule. It's designed to run inside its own repo, so clone it and start `claude` there. **Apache 2.0.**
 - **claude-quickstarts** (https://github.com/anthropics/claude-quickstarts). Example apps (a support bot, financial analysis, computer use) to copy and adapt. **MIT.**
 - **prompt-eng-interactive-tutorial** (https://github.com/anthropics/prompt-eng-interactive-tutorial). Anthropic's interactive prompting course, which is also good for a senior AI-literacy unit.
+
+### Reviewed 9 December 2026: worth knowing, but not copied in
+
+- **ppt-master** (https://github.com/hugohe3/ppt-master). Turns a PDF, Word document or topic into an **editable PowerPoint** with real shapes, charts, animations and narration, and can use your own .pptx template. **MIT.** It *is* a skill, but it needs Python plus its requirements, so install it as a plugin where you'll use it: `/plugin marketplace add hugohe3/ppt-master` then `/plugin install ppt-master@ppt-master`. It's very handy for turning workbooks into lesson slides. Note: its optional PDF reader (PyMuPDF) is AGPL.
+- **VoiceStudio** (https://github.com/debpalash/VoiceStudio). A free local alternative to ElevenLabs: voice cloning, video dubbing, transcription and audiobooks in 646 languages. It suits the RTX 5070 Ti desktop and could narrate or dub YouTube content. It's a desktop app, not a skill. **Cautions:** the app is AGPL, but the **default voice model is non-commercial (CC-BY-NC)**, so check each model before using it on a monetised channel. Only clone voices with the owner's permission. The quick installers pipe a script from voicestudio.sh into your shell, so read the script first or use the GitHub release files.
+- **God's Eye View** (https://github.com/bilawalsidhu/gods-eye-view). A 3D globe in the browser (CesiumJS) showing live planes, ships, satellites, earthquakes and public cameras from public data. **MIT.** It's a good demo for geography, STEM or data units, and a reference for building 3D-globe projects. It's an app, so clone and run it with `npm ci && npm run dev`; API keys are optional. Show it to students yourself rather than handing it out, since it includes live public camera feeds.
+- **REA** (https://github.com/morluto/rea). Already here as `reverse-engineer-anything` (see above). The full tool is an MCP server that also needs a disassembler (Ghidra is free). Only use it on software you own or are allowed to examine.
+- **Paperclip** (https://github.com/paperclipai/paperclip). Runs a "company" of AI agents with an org chart, tasks and budgets. **MIT**, self-hosted. Not added: it's a server app, and every agent runs on **paid API keys** (Anthropic or OpenAI), so costs can add up fast. It's interesting to read about, but not needed for your projects.
+- **ECC** (https://github.com/affaan-m/ECC). A huge pack: 328 skills, 72 agents, hooks, rules and memory. **MIT.** Not copied in: it would bury the collection, it overlaps a lot with what's already here, and its hooks change how Claude Code behaves in every session. If you want to try it, install it with the **no-hooks profile** and only from the official repo (the page warns that re-uploads may contain malware).
+- **claude-mem** (https://github.com/thedotmack/claude-mem). Records everything a coding agent does and feeds summaries into later sessions. **Apache 2.0.** **Not recommended:** it installs hooks plus a background service, its anonymous usage analytics are **on by default**, its summariser starts as a trial that **asks for a payment method**, and the page promotes a crypto token. Claude already has memory and the `handoff` skill above, and a project's `PROJECT-SPECIFICATION.md` / `CLAUDE.md` does the same job more transparently.
+
