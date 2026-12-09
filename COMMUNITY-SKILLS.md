@@ -434,3 +434,23 @@ None of these has a `SKILL.md`. Each is a full application, add-on or library, s
 - **claude-quickstarts**. Already listed above.
 - **claude-code** (https://github.com/anthropics/claude-code). Despite the claim, **the CLI's source code is not here, and it isn't open source**: the licence is "All rights reserved" under Anthropic's commercial terms. The repo holds the changelog, issue tracker, example plugins and "mods" (hooks such as a security default and a diff viewer). It's useful for seeing how official plugins and hooks are put together, but there's nothing to copy into this collection.
 
+### Reviewed 9 December 2026: creator tools (voice, images, music, video)
+
+None of these were copied in. They're apps or models, not skills. They're ranked here by how useful they are for the YouTube channels (Lulu and Layla, legal explainers) on the RTX 5070 Ti 16 GB desktop, free and local first.
+
+**Recommended (free, local, licence OK for a monetised channel)**
+- **Kokoro** (https://github.com/hexgrad/kokoro). A small (82M-parameter) text-to-speech model for voiceovers. Code and weights are **Apache 2.0**. It runs on a GPU or even a CPU. There's no Australian accent: the closest are the British English voices (`b`). Install with `pip install kokoro soundfile` plus espeak-ng (Windows .msi). It's the safest free voiceover choice, and an alternative to VoiceStudio when you don't need voice cloning.
+- **FLUX.2 [klein] 4B** (https://github.com/black-forest-labs/flux2). Image generation and editing for thumbnails and channel art. **Only the klein 4B models are Apache 2.0.** klein 9B and FLUX.2 [dev] are **non-commercial**, so don't use those on a monetised channel. 4B needs about 8 GB of VRAM, so it fits the 5070 Ti. The easiest way to run it is in the ComfyUI fork.
+- **Local Deep Research** (https://github.com/LearningCircuit/local-deep-research). Writes detailed research reports from web searches and your own documents. **MIT.** It runs fully local with Ollama and SearXNG in Docker, with no API keys, so it pairs with the local LLM setup (Qwen3 14B / GPT-OSS-20B). It's useful for researching legal explainer episodes, but always check the legal facts against the official sources it cites.
+
+**Use with care**
+- **ACE-Step 1.5** (https://github.com/ace-step/ACE-Step-1.5). Text-to-music, instrumentals and re-doing sections of a song. The code is **MIT**, but the model weights' licence isn't stated on the repo, so check the Hugging Face model card before using it commercially. The project itself warns about accidental copyright problems from songs sounding like existing styles. It's fine for background beds and experiments. For nursery rhymes, use public-domain tunes or your own melodies. 16 GB VRAM is enough for the XL model with offload.
+- **Podcastfy** (https://github.com/souzatharsis/podcastfy). Turns documents into a two-voice podcast. **Apache 2.0.** It can use local LLMs and the free Edge voice, but the best voices (OpenAI, ElevenLabs, Google) are paid.
+- **Short Video Factory** (https://github.com/YILS-LIN/short-video-factory). A desktop app that batches short videos from prompts and your own footage, with Edge TTS voices and subtitles. **AGPL-3.0**, and Chinese-first (with an English README). Try it as a standalone app if you want batch Shorts.
+
+**Skipped**
+- **OpenCreator** (https://github.com/krillinai/OpenCreator). A creator workspace (Apache 2.0) built around **OpenAI's Codex**, not Claude, and its AI features need Codex access, API charges or their credits. Your Claude video skills (video-use, HyperFrames) already cover this.
+- **Social Media Research Skills** (https://github.com/ScrapeCreators/social-media-research-skills). The skills are MIT, but every one needs a **paid ScrapeCreators API key**.
+- **AI YouTube Shorts Generator** (https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator). MIT, but it needs a paid MuAPI key (or an OpenAI/Gemini key in local mode). Only use it on your own videos.
+- **Social Media Agent** (https://github.com/langchain-ai/social-media-agent). MIT, but it needs Anthropic, LangSmith, FireCrawl, Arcade, Supabase and X/LinkedIn developer accounts. That's a lot of paid services just to draft posts Claude can write directly.
+
