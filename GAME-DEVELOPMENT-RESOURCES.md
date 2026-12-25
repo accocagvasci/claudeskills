@@ -24,6 +24,20 @@ Reusable reference for browser-based 3D games. Links are upstream resources, not
 | [Voxel Tools](https://github.com/Zylann/godot_voxel) | Diggable voxel worlds | MIT; Godot only (custom build) |
 | [ozz-animation](https://github.com/guillaumeblanc/ozz-animation) | Skeletal animation runtime | MIT; C++ only (Three.js: use AnimationMixer) |
 | [The Forge](https://github.com/ConfettiFX/The-Forge) | Cross-platform rendering framework | Apache-2.0; C++ custom engines only |
+| [Phaser](https://github.com/phaserjs/phaser) | 2D games for phones and browsers | MIT; npm phaser; use the `phaser` skill in this repo |
+| [Tiled](https://github.com/mapeditor/tiled) | Draw 2D maps, export JSON for Phaser | Free external editor, mostly GPL; the maps you make are yours |
+| [EZ-Tree](https://github.com/dgreenheck/ez-tree) | Generate 3D trees for Three.js | MIT; npm @dgreenheck/ez-tree; simplify trees for phones |
+| [three.quarks](https://github.com/Alchemist0823/three.quarks) | Particles: fire, smoke, sparkles | MIT; npm three.quarks |
+| [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app) | Rig and animate a GLB character in the browser | Code MIT, models and animations CC0 |
+| [three-vrm](https://github.com/pixiv/three-vrm) | Load VRM avatars in Three.js | MIT; npm @pixiv/three-vrm; each avatar has its own licence |
+| [Yuka](https://github.com/Mugen87/yuka) | Game AI: steering, vision, state machines | MIT; npm yuka; last code change January 2023, so pin it and test |
+| [Pixelorama](https://github.com/Orama-Interactive/Pixelorama) | Draw and animate pixel art | MIT; external tool |
+| [Tone.js](https://github.com/Tonejs/Tone.js) | Make music and sound in code | MIT; npm tone |
+| [ACE-Step 1.5](https://github.com/ACE-Step/ACE-Step-1.5) | AI music generation on your own computer | MIT; Python, GPU recommended; ships its own Claude skills |
+| [Tauri](https://github.com/tauri-apps/tauri) | Turn a web game into a desktop app | MIT or Apache-2.0; needs Rust |
+| [Capacitor](https://github.com/ionic-team/capacitor) | Turn a web game into an iPhone or Android app | MIT; iPhone builds need a Mac and a paid Apple account |
+| [butler](https://github.com/itchio/butler) | Upload builds to itch.io | MIT; publishing is public unless the page is set to private |
+| [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | A complete project template: 78 skills plus agents and hooks | MIT; start a new project from it, do not mix it into another repo |
 | [Kenney](https://kenney.nl/assets) | Town, vehicles, UI, audio | Check pack license; many CC0 |
 | [Quaternius](https://quaternius.com/) | Rigged characters, animals, animation | CC0 or QAL by pack; do not redistribute restricted source assets |
 | [Poly Haven](https://polyhaven.com/) | HDRIs, textures and models | CC0 assets |
