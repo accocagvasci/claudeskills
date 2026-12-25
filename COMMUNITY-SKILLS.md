@@ -124,17 +124,29 @@ These were added in November 2026 from a list of design-focused repos. They help
 
 ## 3D games
 
-### Three.js game skills (9 skills that work together)
+### Three.js game skills (10 skills that work together)
 Start with **`threejs-game-director`**. It plans the game and calls on the others as needed:
-`threejs-gameplay-systems`, `threejs-aaa-graphics-builder`, `threejs-game-ui-designer`, `threejs-debug-profiler`, `threejs-qa-release`, `threejs-3d-generator`, `threejs-image-generator`, `threejs-audio-generator`
+`threejs-gameplay-systems`, `threejs-aaa-graphics-builder`, `threejs-aaa-vfx-builder` (effects such as sparks, shields and explosions), `threejs-game-ui-designer`, `threejs-debug-profiler`, `threejs-qa-release`, `threejs-3d-generator`, `threejs-image-generator`, `threejs-audio-generator`
 
 **What they do:** Build complete 3D games that run in a web browser with Three.js, from the gameplay through graphics, menus and scoring to bug-fixing and getting it ready to share.
 **Try asking:** *"Build a 3D browser game where a robot drives around a warehouse collecting batteries before the timer runs out, with a start menu and high score."*
 **In class:** game design units, worked examples for students, and quick game-based activities (such as robot missions or revision games) that run in a browser with nothing to install.
-**Note:** `threejs-3d-generator`, `threejs-image-generator` and `threejs-audio-generator` use **paid AI services** and need API keys (Tripo, Gemini, ElevenLabs). The other six work without them. Check school policy before using those three with students.
+**Note:** `threejs-3d-generator`, `threejs-image-generator` and `threejs-audio-generator` use **paid AI services** and need API keys (Tripo, Gemini, ElevenLabs). The other seven work without them. Check school policy before using those three with students.
 **Licence:** MIT (Majid Manzarpour).
 
 ---
+
+### `phaser`
+**What it does:** Phaser's own 33 guides for making 2D games with Phaser 4, bundled as one skill that opens only the topics it needs. Covers sprites, tile maps, physics, touch controls, sound and moving old Phaser 3 games to version 4.
+**Try asking:** *"Make a 2D platform game that works on phones, with three levels I drew in Tiled."*
+**In class:** 2D game design projects that run in a browser with nothing to install.
+**Licence:** MIT (Phaser Studio Inc.).
+
+### `godogen-engine-guide` and `godogen-asset-gen`
+**What they do:** The first helps choose and set up an engine (Godot 4, Bevy, Babylon.js, Three.js or plain HTML) and lists the traps in each. The second makes images, 3D models, voices and sound effects for a game.
+**Try asking:** *"Should this project use Godot or Three.js? Set up the one you recommend."*
+**Note:** `godogen-asset-gen` can use **paid AI services** (OpenAI, xAI, Gemini, Tripo) with your own API keys, or free local tools on a strong GPU. Check school policy before using it with students.
+**Licence:** MIT (Alex Ermolov).
 
 ### `game-engine-libraries`
 **What it does:** A shortlist of proven open-source game libraries (Jolt physics, Recast navigation, meshoptimizer, FastNoise, Effekseer, Material Maker, Terrain3D, Voxel Tools, ozz-animation, The Forge). For each one it says whether it works in a browser, Godot or C++, when a project actually needs it, and how to add it safely.
@@ -327,6 +339,8 @@ npx skills add https://github.com/vercel-labs/skills --skill find-skills
 | mujoco | https://github.com/coolbeevip/mujoco-skills | MIT |
 | webots-* | https://github.com/bowtiedswan/webots-skills | MIT |
 | threejs-* | https://github.com/majidmanzarpour/threejs-game-skills | MIT |
+| phaser | https://github.com/phaserjs/phaser (`skills/`) | MIT |
+| godogen-engine-guide, godogen-asset-gen | https://github.com/htdt/godogen | MIT |
 | ui-ux-pro-max, design, design-system, ui-styling, brand, banner-design, slides | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | MIT |
 | impeccable | https://github.com/pbakaus/impeccable | Apache 2.0 |
 | hallmark | https://github.com/Nutlope/hallmark | MIT |
@@ -356,7 +370,7 @@ npx skills add https://github.com/vercel-labs/skills --skill find-skills
 | sculta | https://github.com/wrong-nebula/sculta (npm sculta-3d 0.4.6) | GPL-3.0 |
 | game-engine-libraries | written for this repo (library guide) | — |
 
-Copied in November 2026 (the second batch on 29 November), with a third batch on 9 December 2026. To get the latest versions, check the source repos.
+Copied in November 2026 (the second batch on 29 November), with a third batch on 9 December 2026. On 25 December 2026 the threejs-* skills were updated to the latest version, and phaser and godogen-* were added. To get the latest versions, check the source repos.
 
 **Also worth a look (not copied because it's very large):** https://github.com/gamedev-skills/awesome-gamedev-agent-skills has 66 game skills for Godot, Unity, Unreal, Roblox, pygame, Phaser and more, with a router that picks the right one (Apache 2.0).
 
@@ -454,3 +468,10 @@ None of these were copied in. They're apps or models, not skills. They're ranked
 - **AI YouTube Shorts Generator** (https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator). MIT, but it needs a paid MuAPI key (or an OpenAI/Gemini key in local mode). Only use it on your own videos.
 - **Social Media Agent** (https://github.com/langchain-ai/social-media-agent). MIT, but it needs Anthropic, LangSmith, FireCrawl, Arcade, Supabase and X/LinkedIn developer accounts. That's a lot of paid services just to draft posts Claude can write directly.
 
+### Reviewed 25 December 2026: game creation list
+
+Twenty repos were checked. Skills were copied from three (Three.js Game Skills, Phaser and Godogen). The other seventeen are tools or libraries, and are listed in [GAME-DEVELOPMENT-RESOURCES.md](./GAME-DEVELOPMENT-RESOURCES.md).
+
+- **Claude Code Game Studios** has 78 skills, but they depend on its own agents, hooks and folder layout. Start a new project from it instead of copying parts.
+- **ACE-Step 1.5** ships six skills that only work with ACE-Step installed, so install it from its own repo.
+- **Colyseus** adds online play with other people. For children, see the safety rules in the resources file first.
